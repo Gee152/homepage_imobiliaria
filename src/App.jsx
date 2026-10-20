@@ -15,6 +15,8 @@ import { ShieldCheck, ArrowUp, Sparkles, Building2, MessageSquare, Phone } from 
 import { slowScrollTo } from './utils/scrollUtils';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import StructuredDataSEO from './components/StructuredDataSEO';
+import { ScrollReveal } from './components/ui/ScrollReveal';
+import { initScrollReveal } from './utils/scrollReveal';
 
 // Função síncrona para detectar rota antes da primeira renderização
 const getActiveRoute = () => {
@@ -45,6 +47,11 @@ export default function App() {
   const [lastCapturedLead, setLastCapturedLead] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [currentRoute, setCurrentRoute] = useState(getActiveRoute);
+
+  // Inicializa ScrollReveal para elementos com classe utilitária
+  useEffect(() => {
+    initScrollReveal();
+  }, [currentRoute]);
 
   // Escuta mudanças de navegação sem reload
   useEffect(() => {
@@ -144,7 +151,7 @@ export default function App() {
       {/* Formulário de Qualificação & Simulação Caixa */}
       <section id="contato" className="py-20 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden border-t border-slate-200/80">
         <div className="max-w-3xl mx-auto space-y-8">
-          <div className="text-center max-w-xl mx-auto space-y-3">
+          <ScrollReveal direction="up" distance={24} className="text-center max-w-xl mx-auto space-y-3">
             <span className="text-xs uppercase font-extrabold tracking-[0.2em] text-[#F28C0F] font-heading flex items-center justify-center gap-1.5">
               <Sparkles size={14} /> Atendimento Personalizado
             </span>
@@ -154,8 +161,11 @@ export default function App() {
             <p className="text-slate-600 text-sm leading-relaxed">
               Preencha os dados abaixo para receber um estudo completo de financiamento, cálculo de subsídio Caixa e atendimento direto com a corretora {VISTAHAVEN_DATA.brand.brokerName}.
             </p>
-          </div>
-          <QualificationForm onLeadCaptured={handleLeadCaptured} />
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" delay={0.15} distance={28}>
+            <QualificationForm onLeadCaptured={handleLeadCaptured} />
+          </ScrollReveal>
         </div>
       </section>
 
@@ -166,7 +176,7 @@ export default function App() {
 
         <div className="max-w-7xl mx-auto space-y-12 relative z-10">
           {/* Linha Superior: Logo, Canais de Atendimento e Detalhes */}
-          <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-8 pb-10 border-b border-white/10">
+          <ScrollReveal direction="up" distance={24} className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-8 pb-10 border-b border-white/10">
             {/* Bloco Centralizado da Marca com Logo e SocialDock */}
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 lg:gap-8">
               {/* Coluna 1: Logo Danielle Galdino + Redes Sociais */}
@@ -228,10 +238,10 @@ export default function App() {
                 {VISTAHAVEN_DATA.brand.specialty} em Paulista e Região Metropolitana. Assessoria completa na aprovação do seu financiamento Caixa.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Linha Inferior */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-[11px] pt-2">
+          <ScrollReveal direction="up" delay={0.1} distance={15} className="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-[11px] pt-2">
             <p className="text-center sm:text-left">
               © {new Date().getFullYear()} {VISTAHAVEN_DATA.brand.brokerName} • {VISTAHAVEN_DATA.brand.tagline}. Todos os direitos reservados.
             </p>
@@ -252,7 +262,7 @@ export default function App() {
                 Voltar ao topo ↑
               </button>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </footer>
 

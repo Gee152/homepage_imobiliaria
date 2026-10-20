@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, ExternalLink, Sparkles, Check, ArrowRight } from 'lucide-react';
 import { VISTAHAVEN_DATA, getWhatsAppUrl } from '../data/propertyData';
+import { ScrollReveal } from './ui/ScrollReveal';
 
 // Ícone oficial vetorial do WhatsApp para alta fidelidade visual
 function WhatsAppIcon({ className = "w-4 h-4" }) {
@@ -27,7 +28,7 @@ export default function TrustedLocations({ onRequestFormModal }) {
 
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200/80 pb-8">
-          <div className="space-y-2 max-w-2xl">
+          <ScrollReveal direction="up" distance={24} className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 bg-[#F28C0F]/10 text-[#F28C0F] text-xs font-black uppercase tracking-[0.2em] px-3 py-1 rounded-full font-heading">
               <Sparkles size={13} className="shrink-0" />
               <span>{trustedLocations.category}</span>
@@ -38,9 +39,9 @@ export default function TrustedLocations({ onRequestFormModal }) {
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Casas e apartamentos prontos e em construção com entrada facilitada, subsídio Caixa de até R$ 55.000 e possibilidade de uso do seu FGTS em Paulista e Igarassu.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <ScrollReveal direction="left" delay={0.15} distance={24} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <a
               href={headerWhatsappUrl}
               target="_blank"
@@ -51,19 +52,25 @@ export default function TrustedLocations({ onRequestFormModal }) {
               <span>{trustedLocations.viewAllText}</span>
               <ExternalLink size={14} className="shrink-0 opacity-80" />
             </a>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* 6-Item Properties Grid: 3 columns desktop, 2 columns tablet, 1 column mobile */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
-          {trustedLocations.properties.map((item) => {
+          {trustedLocations.properties.map((item, index) => {
             const itemWhatsappUrl = getWhatsAppUrl(item.whatsappMessage);
 
             return (
-              <div
+              <ScrollReveal
                 key={item.id}
-                className="bg-white border border-slate-200/90 hover:border-[#F28C0F]/60 rounded-3xl p-4 flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300 group"
+                direction="up"
+                delay={index * 0.08}
+                distance={28}
+                className="h-full"
               >
+                <div
+                  className="bg-white border border-slate-200/90 hover:border-[#F28C0F]/60 rounded-3xl p-4 flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300 group h-full"
+                >
                 {/* Image Container with Badges */}
                 <a
                   href={itemWhatsappUrl}
@@ -181,35 +188,38 @@ export default function TrustedLocations({ onRequestFormModal }) {
                 </div>
 
               </div>
+              </ScrollReveal>
             );
           })}
         </div>
 
-        {/* Bottom Banner with Fast Assistance */}
-        <div className="bg-gradient-to-r from-[#101C30] to-[#1a2d4d] rounded-3xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-slate-700/50">
-          <div className="space-y-1.5 text-center md:text-left">
-            <span className="text-[10px] uppercase font-extrabold tracking-widest text-[#F28C0F] block">
-              ATENDIMENTO PERSONALIZADO
-            </span>
-            <h3 className="text-xl sm:text-2xl font-black font-heading text-white">
-              Quer ver mais opções no catálogo ou agendar uma visita presencial?
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-              Fale direto com a corretora Danielle Galdino. Receba fotos, plantas e simulação completa sem compromisso.
-            </p>
-          </div>
+        {/* Bottom Banner with Fast Assistance and Scroll Reveal */}
+        <ScrollReveal direction="up" delay={0.15} distance={26} className="w-full">
+          <div className="bg-gradient-to-r from-[#101C30] to-[#1a2d4d] rounded-3xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-slate-700/50">
+            <div className="space-y-1.5 text-center md:text-left">
+              <span className="text-[10px] uppercase font-extrabold tracking-widest text-[#F28C0F] block">
+                ATENDIMENTO PERSONALIZADO
+              </span>
+              <h3 className="text-xl sm:text-2xl font-black font-heading text-white">
+                Quer ver mais opções no catálogo ou agendar uma visita presencial?
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+                Fale direto com a corretora Danielle Galdino. Receba fotos, plantas e simulação completa sem compromisso.
+              </p>
+            </div>
 
-          <a
-            href={bannerWhatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#25D366] hover:bg-[#20ba59] text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-full transition-all flex items-center gap-2 cursor-pointer shadow-lg active:scale-95 shrink-0"
-          >
-            <WhatsAppIcon className="w-4 h-4 shrink-0 fill-current" />
-            <span>Falar com a Danielle no WhatsApp</span>
-            <ExternalLink size={14} className="shrink-0" />
-          </a>
-        </div>
+            <a
+              href={bannerWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#25D366] hover:bg-[#20ba59] text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-full transition-all flex items-center gap-2 cursor-pointer shadow-lg active:scale-95 shrink-0"
+            >
+              <WhatsAppIcon className="w-4 h-4 shrink-0 fill-current" />
+              <span>Falar com a Danielle no WhatsApp</span>
+              <ExternalLink size={14} className="shrink-0" />
+            </a>
+          </div>
+        </ScrollReveal>
 
       </div>
     </section>
