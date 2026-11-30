@@ -2,8 +2,8 @@ import React from "react";
 import { StickyScroll } from "./ui/sticky-scroll-reveal";
 import { VISTAHAVEN_DATA } from "../data/propertyData";
 import { Sparkles, ShieldCheck, TrendingUp, CheckCircle, Award, Building2, Key, Users } from "lucide-react";
-import entregaChaves from "../img/entrega_chaves.jpg";
-import assinaturaContrato from "../img/assinatura_contrato.jpg";
+const entregaChaves = "";
+const assinaturaContrato = "";
 
 export default function WhoWeAreStickyScroll({ onRequestFormModal }) {
   const { metrics, brand } = VISTAHAVEN_DATA;

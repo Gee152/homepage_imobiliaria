@@ -1,15 +1,15 @@
 // Danielle Galdino - Corretora de Imóveis (CRECI-PE 21525) & Aurora Imobiliária
 // Dados Oficiais e Conteúdos em Português conforme PRD
 
-import danielleFoto from "../img/danielCorretora.png";
-import entregaChaves from "../img/entrega_chaves.jpg";
-import assinaturaContrato from "../img/assinatura_contrato.jpg";
-import residencialToledo from "../img/ResidencialToledo.png";
-import residencialSegovia from "../img/ResidencialSegóvia.png";
-import residencialIgarassu from "../img/ResidencialIgarassu.png";
-import residencialJanga from "../img/ResidencialJanga.png";
-import casasIgarassu from "../img/igarassu.png";
-import privesSaramandaia from "../img/Apartamentoscasasprivês.png";
+const danielleFoto = "";
+const entregaChaves = "";
+const assinaturaContrato = "";
+const residencialToledo = "";
+const residencialSegovia = "";
+const residencialIgarassu = "";
+const residencialJanga = "";
+const casasIgarassu = "";
+const privesSaramandaia = "";
 
 export const VISTAHAVEN_DATA = {
   brand: {
